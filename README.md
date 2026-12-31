@@ -1,74 +1,71 @@
 # Ahmad Danish Ikhwan
 
-**Backend & Data Engineer** · Shah Alam, Malaysia
+**Software Engineer — Backend, Full-Stack, Data & AI Systems** · Shah Alam, Selangor, Malaysia
 
-I build backend systems and data pipelines that hold up in production: job queues, real-time services, idempotent ingestion and tested warehouse models. I'm a Software Engineering graduate of the **Moscow Aviation Institute**, where I studied on scholarship. I started with full-stack TypeScript and now focus on data engineering on Google Cloud.
+I build backend services, full-stack web applications, data pipelines, and verifiable local-LLM systems in **TypeScript** and **Python**. Software Engineering graduate of the **Moscow Aviation Institute** (CGPA 4.35/5.0, studied on scholarship).
 
-[Portfolio](https://danishikhwan.dev) · [Résumé](https://danishikhwan.dev/resume.pdf) · [LinkedIn](https://my.linkedin.com/in/ahmad-danish-ikhwan-bin-zairul-akhbar-6895a215a) · [Email](mailto:danishikhwn03@gmail.com)
-
----
-
-### About
-
-- 🎓 **B.Sc. Software Engineering**, Moscow Aviation Institute, Russia (2022 – 2026), on scholarship
-- 💼 **Backend Developer Intern** (2024): built an AI-powered real-time chat application (Express, TypeScript, WebSockets)
-- 💼 **Junior Application Developer**, HPCS Sdn Bhd (May – Aug 2021)
-- 🏆 **2nd Place**, Young Founder Summit Asia, Beijing (2019)
-- 🔭 **Now:** building [SocialPulse AI](https://github.com/dnshikhwan/socialpulse), an end-to-end data platform on GCP
-- 🌱 **Learning:** Dagster orchestration, analytics engineering with dbt, and LLM-powered data apps (Text-to-SQL + RAG)
+[Portfolio](https://danishikhwan.dev) · [LinkedIn](https://www.linkedin.com/in/ahmad-danish-ikhwan) · [Email](mailto:danishikhwn03@gmail.com)
 
 ---
 
-### Selected work
+### Background
 
-**[SocialPulse AI](https://github.com/dnshikhwan/socialpulse)**: *Analytics platform for top YouTube creators (in progress)*
-- Daily, idempotent ingestion from the YouTube Data API into a date-partitioned Parquet lake on GCS (Polars). It keeps API quota use low with uploads-playlist reads, batched calls and capped comment sampling.
-- Bronze → Silver → Gold warehouse in dbt + DuckDB, with growth and engagement marts and data tests on every grain.
-- GCP infrastructure in Terraform. CI/CD on GitHub Actions authenticates with Workload Identity Federation, so no keys are stored. Includes secret scanning and Dependabot.
-- *Next:* Dagster orchestration with a test-gated publish step, Discord alerting, and a Text-to-SQL + RAG copilot.
+- **Education:** B.Sc. Software Engineering, Moscow Aviation Institute, Russia (Sep 2022 – Jul 2026) · CGPA 4.35/5.0
+- **Ask4Key Sdn Bhd** *(Sep – Nov 2026, Contract)*: Built the FastAPI, Chroma, and local Gemma RAG backend indexing Delphix and KnowBe4 cybersecurity documentation for private, on-premise engineering search.
+- **PixelPro Sdn Bhd** *(Dec 2024 – Feb 2025, Intern)*: Built the TypeScript/Express/Socket.IO/MongoDB real-time messaging backend (~40 REST endpoints, 2-step bcrypt + email OTP + tempSession JWT auth, reusable RBAC middleware).
+- **HPCS Sdn Bhd** *(May – Jul 2021, Contract)*: Delivered full-stack React/REST features and a shared 20-component UI library across 2 client admin panels.
+- **Now:** Building [SocialPulse](https://github.com/dnshikhwan/socialpulse), an end-to-end data platform on GCP (`Polars`, `Parquet`, `dbt`, `DuckDB`, `Terraform`).
 
-`Python` `Polars` `dbt` `DuckDB` `GCS` `Terraform` `GitHub Actions`
+---
 
-**[OptiTruck](https://github.com/dnshikhwan/optitruck-server)**: *Truck load and route optimisation platform (final-year project)* · [Live](https://optitruck-client.vercel.app) · [Client](https://github.com/dnshikhwan/optitruck-client)
-- 3D load-packing engine that runs several heuristics (Bottom-Left-Fill, Extreme Point, GRASP-VND, greedy search). Each plan is checked against centre-of-gravity, fragility, support and LIFO multi-stop unloading rules.
-- Delivery route planning with nearest-neighbour construction plus 2-opt improvement.
-- Long optimisation jobs run on BullMQ queues and worker threads, with progress pushed to the browser over Socket.IO.
-- Multi-tenant NestJS API (companies, invitations, drivers, trucks, shipments) with JWT auth, PostgreSQL (TypeORM) and Redis caching.
+### Selected Work
 
-`TypeScript` `NestJS` `PostgreSQL` `Redis` `BullMQ` `Socket.IO` `React`
+**[SocialPulse](https://github.com/dnshikhwan/socialpulse)** — *Cloud Data Lake & Analytics Warehouse*
+- Daily, idempotent YouTube Data API ingestion into a date-partitioned **Parquet** lake on **Google Cloud Storage** using **Polars** (60+ automated tests).
+- Bronze -> Silver -> Gold warehouse in **dbt + DuckDB** with growth/engagement marts and data tests.
+- **Terraform** IaC + keyless **Workload Identity Federation** in GitHub Actions CI/CD (zero stored keys).
 
-**[Document Ingestion Pipeline](https://github.com/dnshikhwan/reducto-clone)**: *Local extraction of invoices and financial reports (EN/MS)*
-- Converts PDFs and images to Markdown and structured tables using Docling, with a local Qwen model labelling table structure.
-- Validates extracted figures with arithmetic: line items, subtotals, tax and totals must reconcile. Results are marked `verified`, `unverified` or `low_confidence`, so a number that couldn't be checked is never reported as correct.
-- Free and local: no paid APIs, and documents never leave the machine.
+`Python` `Polars` `Parquet` `dbt` `DuckDB` `GCS` `Terraform` `GitHub Actions`
 
-`Python` `Docling` `Qwen` `TypeScript`
+**[Local Invoice Ingestion Engine](https://github.com/dnshikhwan/reducto-clone)** — *Verifiable Local-LLM Document Pipeline*
+- Parses PDFs and images with **Docling** and restricts a local 4B Qwen model (`llama.cpp`) strictly to table labeling—deterministic Python copies every numeric value so the model never writes numbers.
+- Achieved **99.58% cell accuracy** across 18 synthetic documents (158/158 header fields across 20 invoices) and rejected **100% of 134 single-fault corrupted invoice mutations** via arithmetic reconciliation checks.
+- Next.js review dashboard backed by **340+ pytest and Vitest tests** in GitHub Actions CI.
 
-**More projects**
+`Python` `FastAPI` `Next.js` `Docling` `llama.cpp` `pytest` `Vitest`
+
+**[OptiTruck](https://github.com/dnshikhwan/optitruck-server)** — *3D Bin Packing & Vehicle Routing Platform* · [Live](https://optitruck.danishikhwan.dev) · [Client](https://github.com/dnshikhwan/optitruck-client)
+- Offloaded 5 3D load-packing solvers (Greedy, FFD, BLF, Extreme Point, GRASP/VND) to **BullMQ** worker threads, cutting Node.js event-loop blocking by **3.7s/job** and sustaining **sub-70ms p95 API latency** across **2,830 k6 requests** (20 concurrent users, 0 errors, 1,415 queued jobs cleared).
+- Multi-tenant **NestJS** API with PostgreSQL, Redis, live Socket.IO progress updates, interactive **Three.js** 3D load viewer, and English/Russian i18n deployed on AWS EC2 (Docker, Nginx, SSL) and Vercel.
+
+`TypeScript` `NestJS` `PostgreSQL` `Redis` `BullMQ` `Socket.IO` `React` `Three.js` `Docker` `AWS` `k6`
+
+**More Projects**
 
 | Project | What it is | Stack |
 |---|---|---|
-| [Emaily](https://github.com/dnshikhwan/emaily) | Email campaigns with scheduled sending via job queues | NestJS, PostgreSQL, Redis, BullMQ, Docker |
-| [URL Shortener](https://github.com/dnshikhwan/url-shortener-redis) | Short links with Redis caching and click analytics | NestJS, PostgreSQL, Redis |
-| [NotifyHub](https://github.com/dnshikhwan/notifyhub-server) | Webhooks as a service ([client](https://github.com/dnshikhwan/notifyhub-client)) | NestJS, TypeScript |
-| [Real-Time Chat](https://github.com/dnshikhwan/message.io-prod) | WebSocket messaging app with AI features (internship project) · [Live](https://message-io-0x09.onrender.com/) | Node.js, Socket.IO, MongoDB, React |
-| [MMASO Platform](https://github.com/dnshikhwan/mmaso_platform) | Learning dashboard for Malaysian students at MAI: announcements, notes, admin panel | React, TypeScript |
-| [Calorie Tracker](https://github.com/dnshikhwan/calorie-tracker) | Food logging with daily calorie totals, run as three Docker containers | Next.js, NestJS, Prisma, PostgreSQL, Docker |
+| [Lindung.ai](https://github.com/dnshikhwan/lindung.ai) | Privacy-preserving AI wrapper ([Live](https://lindung-ai.danishikhwan.dev)) | TypeScript, Next.js |
+| [Emaily](https://github.com/dnshikhwan/emaily) | Scheduled email campaigns with priority job queues & retry backoff | NestJS, PostgreSQL, Redis, BullMQ, Docker |
+| [URL Shortener](https://github.com/dnshikhwan/url-shortener-redis) | Short links with Redis caching and async click analytics | NestJS, PostgreSQL, Redis |
+| [NotifyHub](https://github.com/dnshikhwan/notifyhub-server) | Webhooks as a service ([Client](https://github.com/dnshikhwan/notifyhub-client)) | NestJS, TypeScript |
+| [MMASO Platform](https://github.com/dnshikhwan/mmaso_platform) | Learning dashboard and admin panel for Malaysian students at MAI | React, TypeScript |
+| [Calorie Tracker](https://github.com/dnshikhwan/calorie-tracker) | Containerized food logging app (3 Docker containers) | Next.js, NestJS, Prisma, PostgreSQL, Docker |
 
 ---
 
-### Tech
+### Core Stack
 
-| Area | Stack |
+| Area | Technologies |
 |---|---|
-| Data | Python, Polars, dbt, DuckDB, Dagster, Parquet, PostgreSQL |
-| Cloud & infra | Google Cloud, Terraform, Docker, GitHub Actions |
-| Backend | TypeScript, Node.js, NestJS, Express, GraphQL, Redis, BullMQ, Socket.IO |
-| Frontend | React, Next.js, TailwindCSS |
+| **Languages** | TypeScript, Python, JavaScript, SQL |
+| **Backend & APIs** | Node.js, NestJS, Express.js, FastAPI, REST APIs, Socket.IO, BullMQ |
+| **Data & AI** | PostgreSQL, Redis, MongoDB, Polars, Parquet, dbt, DuckDB, Chroma (Vector DB), RAG, Local LLMs (Gemma, llama.cpp), Docling |
+| **Frontend** | React, Next.js, Three.js |
+| **Cloud, DevOps & Testing** | Docker, AWS (EC2), Google Cloud Storage, Terraform, GitHub Actions, Nginx, k6, pytest, Vitest |
 
 ---
 
-### GitHub activity
+### GitHub Activity
 
 <p align="center">
   <img src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=dnshikhwan&theme=github_dark" width="70%" alt="Contribution profile" />
